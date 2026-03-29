@@ -16,14 +16,68 @@
       align-items: center;
       justify-content: center;
       min-height: 100vh;
+      overflow: hidden;
     }
 
     h1 {
       font-size: 2.5rem;
-      margin-bottom: 1rem;
+      margin-bottom: 1.5rem;
       letter-spacing: 2px;
       color: #e94560;
     }
+
+    /* ── MENU ── */
+    #menu {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    #menu p {
+      color: #888;
+      margin-bottom: 0.5rem;
+      font-size: 1.1rem;
+    }
+
+    .menu-btn {
+      width: 220px;
+      padding: 0.9rem;
+      font-size: 1.1rem;
+      font-weight: bold;
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: transform 0.1s, background 0.15s;
+    }
+    .menu-btn:hover { transform: scale(1.05); }
+
+    #btn-pvp  { background: #e94560; color: white; }
+    #btn-pvp:hover  { background: #c73652; }
+    #btn-ai   { background: #a8dadc; color: #1a1a2e; }
+    #btn-ai:hover   { background: #7fbfc2; }
+
+    /* ── GAME ── */
+    #game { display: none; flex-direction: column; align-items: center; }
+
+    #mode-label {
+      font-size: 0.9rem;
+      color: #555;
+      margin-bottom: 0.4rem;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+    }
+
+    #scores {
+      display: flex;
+      gap: 2rem;
+      margin-bottom: 1.2rem;
+      font-size: 1rem;
+      color: #888;
+    }
+    #scores span { font-weight: bold; }
+    .score-x span { color: #e94560; }
+    .score-o span { color: #a8dadc; }
 
     #status {
       font-size: 1.2rem;
@@ -51,74 +105,103 @@
       transition: background 0.15s, transform 0.1s;
       user-select: none;
     }
-
-    .cell:hover:not(.taken) {
-      background: #0f3460;
-      transform: scale(1.05);
-    }
-
+    .cell:hover:not(.taken) { background: #0f3460; transform: scale(1.05); }
     .cell.x { color: #e94560; }
     .cell.o { color: #a8dadc; }
 
     .cell.win {
       background: #0f3460;
-      box-shadow: 0 0 16px rgba(233, 69, 96, 0.6);
+      animation: pulse-win 0.6s ease infinite alternate;
+    }
+    .cell.x.win { box-shadow: 0 0 20px rgba(233,69,96,0.8); }
+    .cell.o.win { box-shadow: 0 0 20px rgba(168,218,220,0.8); }
+
+    @keyframes pulse-win {
+      from { transform: scale(1); }
+      to   { transform: scale(1.1); }
     }
 
-    #restart {
+    .cell.pop {
+      animation: pop-in 0.18s cubic-bezier(0.36,0.07,0.19,0.97);
+    }
+    @keyframes pop-in {
+      0%   { transform: scale(0.4); opacity: 0.4; }
+      80%  { transform: scale(1.15); }
+      100% { transform: scale(1);   opacity: 1; }
+    }
+
+    #buttons {
+      display: flex;
+      gap: 1rem;
       margin-top: 2rem;
-      padding: 0.6rem 2rem;
+    }
+
+    #restart, #back-menu {
+      padding: 0.6rem 1.5rem;
       font-size: 1rem;
-      background: #e94560;
-      color: white;
       border: none;
       border-radius: 8px;
       cursor: pointer;
       transition: background 0.15s, transform 0.1s;
     }
+    #restart:hover, #back-menu:hover { transform: scale(1.05); }
+    #restart   { background: #e94560; color: white; }
+    #restart:hover { background: #c73652; }
+    #back-menu { background: #16213e; color: #888; border: 1px solid #333; }
+    #back-menu:hover { background: #0f3460; color: #eee; }
 
-    #restart:hover {
-      background: #c73652;
-      transform: scale(1.05);
+    /* ── CONFETTI ── */
+    #confetti-canvas {
+      position: fixed;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      pointer-events: none;
+      z-index: 10;
     }
-
-    #scores {
-      display: flex;
-      gap: 2rem;
-      margin-bottom: 1.5rem;
-      font-size: 1rem;
-      color: #888;
-    }
-
-    #scores span { font-weight: bold; }
-    .score-x span { color: #e94560; }
-    .score-o span { color: #a8dadc; }
   </style>
 </head>
 <body>
+
+  <canvas id="confetti-canvas"></canvas>
+
   <h1>Tic Tac Toe</h1>
 
-  <div id="scores">
-    <div class="score-x">X: <span id="score-x">0</span></div>
-    <div>Draws: <span id="score-d">0</span></div>
-    <div class="score-o">O: <span id="score-o">0</span></div>
+  <!-- MENU -->
+  <div id="menu">
+    <p>Choisir le mode de jeu</p>
+    <button class="menu-btn" id="btn-pvp">👥 2 Joueurs</button>
+    <button class="menu-btn" id="btn-ai">🤖 Solo vs IA</button>
   </div>
 
-  <div id="status">X's turn</div>
+  <!-- GAME -->
+  <div id="game">
+    <div id="mode-label"></div>
 
-  <div id="board">
-    <div class="cell" data-i="0"></div>
-    <div class="cell" data-i="1"></div>
-    <div class="cell" data-i="2"></div>
-    <div class="cell" data-i="3"></div>
-    <div class="cell" data-i="4"></div>
-    <div class="cell" data-i="5"></div>
-    <div class="cell" data-i="6"></div>
-    <div class="cell" data-i="7"></div>
-    <div class="cell" data-i="8"></div>
+    <div id="scores">
+      <div class="score-x">X: <span id="score-x">0</span></div>
+      <div>Nuls: <span id="score-d">0</span></div>
+      <div class="score-o">O: <span id="score-o">0</span></div>
+    </div>
+
+    <div id="status"></div>
+
+    <div id="board">
+      <div class="cell" data-i="0"></div>
+      <div class="cell" data-i="1"></div>
+      <div class="cell" data-i="2"></div>
+      <div class="cell" data-i="3"></div>
+      <div class="cell" data-i="4"></div>
+      <div class="cell" data-i="5"></div>
+      <div class="cell" data-i="6"></div>
+      <div class="cell" data-i="7"></div>
+      <div class="cell" data-i="8"></div>
+    </div>
+
+    <div id="buttons">
+      <button id="back-menu">← Menu</button>
+      <button id="restart">Rejouer</button>
+    </div>
   </div>
-
-  <button id="restart">Restart</button>
 
   <script>
     const WINS = [
@@ -127,66 +210,175 @@
       [0,4,8],[2,4,6]
     ];
 
-    let board, current, gameOver;
+    let board, current, gameOver, vsAI;
     let scores = { X: 0, O: 0, D: 0 };
 
-    const cells = document.querySelectorAll('.cell');
-    const status = document.getElementById('status');
+    const cells      = document.querySelectorAll('.cell');
+    const statusEl   = document.getElementById('status');
+    const menuEl     = document.getElementById('menu');
+    const gameEl     = document.getElementById('game');
+    const modeLabel  = document.getElementById('mode-label');
 
+    // ── Menu ──
+    document.getElementById('btn-pvp').addEventListener('click', () => startGame(false));
+    document.getElementById('btn-ai').addEventListener('click',  () => startGame(true));
+    document.getElementById('back-menu').addEventListener('click', () => {
+      scores = { X: 0, O: 0, D: 0 };
+      gameEl.style.display = 'none';
+      menuEl.style.display = 'flex';
+    });
+    document.getElementById('restart').addEventListener('click', init);
+
+    function startGame(ai) {
+      vsAI = ai;
+      scores = { X: 0, O: 0, D: 0 };
+      modeLabel.textContent = ai ? 'Solo vs IA' : '2 Joueurs';
+      menuEl.style.display = 'none';
+      gameEl.style.display = 'flex';
+      init();
+    }
+
+    // ── Game logic ──
     function init() {
       board = Array(9).fill(null);
       current = 'X';
       gameOver = false;
-      cells.forEach(c => {
-        c.textContent = '';
-        c.className = 'cell';
-      });
-      status.textContent = "X's turn";
+      cells.forEach(c => { c.textContent = ''; c.className = 'cell'; });
+      updateScoreDisplay();
+      statusEl.textContent = "Tour de X";
     }
 
-    function checkWinner() {
-      for (const [a,b,c] of WINS) {
-        if (board[a] && board[a] === board[b] && board[a] === board[c]) {
-          return { winner: board[a], line: [a,b,c] };
-        }
+    function checkWinner(b) {
+      for (const [a, i, c] of WINS) {
+        if (b[a] && b[a] === b[i] && b[a] === b[c])
+          return { winner: b[a], line: [a, i, c] };
       }
-      if (board.every(Boolean)) return { winner: null, line: [] };
+      if (b.every(Boolean)) return { winner: null, line: [] };
       return null;
+    }
+
+    function playMove(i) {
+      board[i] = current;
+      cells[i].textContent = current;
+      cells[i].classList.add(current.toLowerCase(), 'taken', 'pop');
+
+      const result = checkWinner(board);
+      if (result) {
+        gameOver = true;
+        if (result.winner) {
+          result.line.forEach(idx => cells[idx].classList.add('win'));
+          const label = vsAI
+            ? (result.winner === 'X' ? 'Tu gagnes !' : "L'IA gagne !")
+            : `${result.winner} gagne !`;
+          statusEl.textContent = label;
+          scores[result.winner]++;
+          if (!vsAI || result.winner === 'X') launchConfetti();
+        } else {
+          statusEl.textContent = "Match nul !";
+          scores.D++;
+        }
+        updateScoreDisplay();
+        return;
+      }
+
+      current = current === 'X' ? 'O' : 'X';
+      statusEl.textContent = vsAI
+        ? (current === 'X' ? 'Ton tour' : "L'IA réfléchit…")
+        : `Tour de ${current}`;
+
+      if (vsAI && current === 'O') {
+        setTimeout(aiMove, 420);
+      }
     }
 
     cells.forEach(cell => {
       cell.addEventListener('click', () => {
         const i = +cell.dataset.i;
         if (gameOver || board[i]) return;
-
-        board[i] = current;
-        cell.textContent = current;
-        cell.classList.add(current.toLowerCase(), 'taken');
-
-        const result = checkWinner();
-        if (result) {
-          gameOver = true;
-          if (result.winner) {
-            result.line.forEach(i => cells[i].classList.add('win'));
-            status.textContent = `${result.winner} wins!`;
-            scores[result.winner]++;
-          } else {
-            status.textContent = "It's a draw!";
-            scores.D++;
-          }
-          document.getElementById('score-x').textContent = scores.X;
-          document.getElementById('score-o').textContent = scores.O;
-          document.getElementById('score-d').textContent = scores.D;
-        } else {
-          current = current === 'X' ? 'O' : 'X';
-          status.textContent = `${current}'s turn`;
-        }
+        if (vsAI && current === 'O') return; // bloque pendant tour IA
+        playMove(i);
       });
     });
 
-    document.getElementById('restart').addEventListener('click', init);
+    // ── IA (Minimax) ──
+    function aiMove() {
+      const best = minimax(board, 'O', 0);
+      playMove(best.index);
+    }
 
-    init();
+    function minimax(b, player, depth) {
+      const result = checkWinner(b);
+      if (result) {
+        if (result.winner === 'O') return { score:  10 - depth };
+        if (result.winner === 'X') return { score: -10 + depth };
+        return { score: 0 };
+      }
+
+      const moves = [];
+      b.forEach((v, i) => {
+        if (!v) {
+          const nb = [...b];
+          nb[i] = player;
+          const s = minimax(nb, player === 'O' ? 'X' : 'O', depth + 1).score;
+          moves.push({ index: i, score: s });
+        }
+      });
+
+      return moves.reduce((best, m) =>
+        player === 'O' ? (m.score > best.score ? m : best)
+                       : (m.score < best.score ? m : best)
+      );
+    }
+
+    // ── Confetti ──
+    const canvas = document.getElementById('confetti-canvas');
+    const ctx    = canvas.getContext('2d');
+    let particles = [];
+    let animId = null;
+
+    function launchConfetti() {
+      canvas.width  = window.innerWidth;
+      canvas.height = window.innerHeight;
+      particles = Array.from({ length: 120 }, () => ({
+        x:  Math.random() * canvas.width,
+        y:  Math.random() * -canvas.height * 0.3,
+        r:  Math.random() * 8 + 4,
+        d:  Math.random() * 3 + 1.5,
+        color: ['#e94560','#a8dadc','#f4d03f','#a29bfe','#fd79a8','#55efc4'][Math.floor(Math.random()*6)],
+        tilt: Math.random() * 10 - 5,
+        tiltSpeed: Math.random() * 0.1 + 0.05,
+        angle: 0
+      }));
+      if (animId) cancelAnimationFrame(animId);
+      drawConfetti();
+    }
+
+    function drawConfetti() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      particles.forEach(p => {
+        p.y    += p.d;
+        p.angle += p.tiltSpeed;
+        p.tilt  = Math.sin(p.angle) * 12;
+        ctx.beginPath();
+        ctx.lineWidth = p.r;
+        ctx.strokeStyle = p.color;
+        ctx.moveTo(p.x + p.tilt, p.y);
+        ctx.lineTo(p.x + p.tilt + p.r * 0.8, p.y + p.r * 0.8);
+        ctx.stroke();
+      });
+      particles = particles.filter(p => p.y < canvas.height + 20);
+      if (particles.length) {
+        animId = requestAnimationFrame(drawConfetti);
+      } else {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+      }
+    }
+
+    function updateScoreDisplay() {
+      document.getElementById('score-x').textContent = scores.X;
+      document.getElementById('score-o').textContent = scores.O;
+      document.getElementById('score-d').textContent = scores.D;
+    }
   </script>
 </body>
 </html>
