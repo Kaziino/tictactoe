@@ -26,24 +26,26 @@
       color: #e94560;
     }
 
-    /* ── MENU ── */
-    #menu {
-      display: flex;
+    /* ── SCREENS ── */
+    .screen {
+      display: none;
       flex-direction: column;
       align-items: center;
       gap: 1rem;
     }
+    .screen.active { display: flex; }
 
-    #menu p {
+    .screen > p, .screen > small {
       color: #888;
-      margin-bottom: 0.5rem;
-      font-size: 1.1rem;
+      font-size: 1rem;
+      text-align: center;
     }
 
+    /* ── BUTTONS ── */
     .menu-btn {
-      width: 220px;
+      width: 240px;
       padding: 0.9rem;
-      font-size: 1.1rem;
+      font-size: 1.05rem;
       font-weight: bold;
       border: none;
       border-radius: 10px;
@@ -51,19 +53,103 @@
       transition: transform 0.1s, background 0.15s;
     }
     .menu-btn:hover { transform: scale(1.05); }
+    .btn-red   { background: #e94560; color: white; }
+    .btn-red:hover   { background: #c73652; }
+    .btn-teal  { background: #a8dadc; color: #1a1a2e; }
+    .btn-teal:hover  { background: #7fbfc2; }
+    .btn-purple{ background: #a29bfe; color: #1a1a2e; }
+    .btn-purple:hover{ background: #7c75d4; }
+    .btn-ghost { background: #16213e; color: #888; border: 1px solid #333; width: auto; padding: 0.5rem 1.2rem; font-size: 0.95rem; }
+    .btn-ghost:hover { background: #0f3460; color: #eee; }
 
-    #btn-pvp  { background: #e94560; color: white; }
-    #btn-pvp:hover  { background: #c73652; }
-    #btn-ai   { background: #a8dadc; color: #1a1a2e; }
-    #btn-ai:hover   { background: #7fbfc2; }
+    /* ── ONLINE MENU ── */
+    #online-menu .separator {
+      color: #444;
+      font-size: 0.85rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      width: 240px;
+    }
+    #online-menu .separator::before,
+    #online-menu .separator::after {
+      content: '';
+      flex: 1;
+      height: 1px;
+      background: #333;
+    }
+
+    #join-form {
+      display: flex;
+      gap: 0.5rem;
+      width: 240px;
+    }
+    #join-code-input {
+      flex: 1;
+      padding: 0.6rem 0.8rem;
+      background: #16213e;
+      border: 1px solid #333;
+      border-radius: 8px;
+      color: #eee;
+      font-size: 0.9rem;
+      outline: none;
+    }
+    #join-code-input:focus { border-color: #a29bfe; }
+    #join-code-input::placeholder { color: #444; }
+    #btn-join-go {
+      padding: 0.6rem 1rem;
+      background: #a29bfe;
+      color: #1a1a2e;
+      border: none;
+      border-radius: 8px;
+      font-weight: bold;
+      cursor: pointer;
+      transition: background 0.15s, transform 0.1s;
+    }
+    #btn-join-go:hover { background: #7c75d4; transform: scale(1.05); }
+
+    /* ── WAITING SCREEN ── */
+    #room-code-box {
+      background: #16213e;
+      border: 1px solid #333;
+      border-radius: 10px;
+      padding: 1rem 1.5rem;
+      text-align: center;
+    }
+    #room-code-box small { color: #555; font-size: 0.8rem; display: block; margin-bottom: 0.4rem; }
+    #room-code {
+      font-size: 0.85rem;
+      color: #a29bfe;
+      word-break: break-all;
+      max-width: 280px;
+    }
+    #btn-copy {
+      margin-top: 0.7rem;
+      padding: 0.4rem 1rem;
+      background: #a29bfe;
+      color: #1a1a2e;
+      border: none;
+      border-radius: 6px;
+      font-size: 0.85rem;
+      font-weight: bold;
+      cursor: pointer;
+      transition: background 0.15s;
+    }
+    #btn-copy:hover { background: #7c75d4; }
+
+    .spinner {
+      width: 28px; height: 28px;
+      border: 3px solid #333;
+      border-top-color: #a29bfe;
+      border-radius: 50%;
+      animation: spin 0.8s linear infinite;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
 
     /* ── GAME ── */
-    #game { display: none; flex-direction: column; align-items: center; }
-
     #mode-label {
-      font-size: 0.9rem;
+      font-size: 0.85rem;
       color: #555;
-      margin-bottom: 0.4rem;
       letter-spacing: 1px;
       text-transform: uppercase;
     }
@@ -71,7 +157,6 @@
     #scores {
       display: flex;
       gap: 2rem;
-      margin-bottom: 1.2rem;
       font-size: 1rem;
       color: #888;
     }
@@ -81,7 +166,6 @@
 
     #status {
       font-size: 1.2rem;
-      margin-bottom: 1.5rem;
       height: 1.5em;
       color: #a8dadc;
     }
@@ -109,51 +193,23 @@
     .cell.x { color: #e94560; }
     .cell.o { color: #a8dadc; }
 
-    .cell.win {
-      background: #0f3460;
-      animation: pulse-win 0.6s ease infinite alternate;
-    }
+    .cell.win { background: #0f3460; animation: pulse-win 0.6s ease infinite alternate; }
     .cell.x.win { box-shadow: 0 0 20px rgba(233,69,96,0.8); }
     .cell.o.win { box-shadow: 0 0 20px rgba(168,218,220,0.8); }
+    @keyframes pulse-win { from { transform: scale(1); } to { transform: scale(1.1); } }
 
-    @keyframes pulse-win {
-      from { transform: scale(1); }
-      to   { transform: scale(1.1); }
-    }
-
-    .cell.pop {
-      animation: pop-in 0.18s cubic-bezier(0.36,0.07,0.19,0.97);
-    }
+    .cell.pop { animation: pop-in 0.18s cubic-bezier(0.36,0.07,0.19,0.97); }
     @keyframes pop-in {
       0%   { transform: scale(0.4); opacity: 0.4; }
       80%  { transform: scale(1.15); }
-      100% { transform: scale(1);   opacity: 1; }
+      100% { transform: scale(1); opacity: 1; }
     }
 
-    #buttons {
-      display: flex;
-      gap: 1rem;
-      margin-top: 2rem;
-    }
-
-    #restart, #back-menu {
-      padding: 0.6rem 1.5rem;
-      font-size: 1rem;
-      border: none;
-      border-radius: 8px;
-      cursor: pointer;
-      transition: background 0.15s, transform 0.1s;
-    }
-    #restart:hover, #back-menu:hover { transform: scale(1.05); }
-    #restart   { background: #e94560; color: white; }
-    #restart:hover { background: #c73652; }
-    #back-menu { background: #16213e; color: #888; border: 1px solid #333; }
-    #back-menu:hover { background: #0f3460; color: #eee; }
+    #game-buttons { display: flex; gap: 1rem; }
 
     /* ── CONFETTI ── */
     #confetti-canvas {
-      position: fixed;
-      top: 0; left: 0;
+      position: fixed; top: 0; left: 0;
       width: 100%; height: 100%;
       pointer-events: none;
       z-index: 10;
@@ -163,28 +219,49 @@
 <body>
 
   <canvas id="confetti-canvas"></canvas>
-
   <h1>Tic Tac Toe</h1>
 
-  <!-- MENU -->
-  <div id="menu">
+  <!-- MAIN MENU -->
+  <div id="screen-menu" class="screen active">
     <p>Choisir le mode de jeu</p>
-    <button class="menu-btn" id="btn-pvp">👥 2 Joueurs</button>
-    <button class="menu-btn" id="btn-ai">🤖 Solo vs IA</button>
+    <button class="menu-btn btn-red"    id="btn-pvp">👥 2 Joueurs (local)</button>
+    <button class="menu-btn btn-teal"   id="btn-ai">🤖 Solo vs IA</button>
+    <button class="menu-btn btn-purple" id="btn-online">🌐 Multijoueur en ligne</button>
+  </div>
+
+  <!-- ONLINE SUB-MENU -->
+  <div id="screen-online-menu" class="screen">
+    <p>Multijoueur en ligne</p>
+    <button class="menu-btn btn-purple" id="btn-create">✨ Créer une partie</button>
+    <div class="separator">ou</div>
+    <div id="join-form">
+      <input id="join-code-input" placeholder="Coller le code ici…" autocomplete="off" spellcheck="false">
+      <button id="btn-join-go">→</button>
+    </div>
+    <button class="menu-btn btn-ghost" id="btn-back-main">← Retour</button>
+  </div>
+
+  <!-- WAITING SCREEN (hôte) -->
+  <div id="screen-waiting" class="screen">
+    <p>En attente d'un adversaire…</p>
+    <div id="room-code-box">
+      <small>Partage ce code à ton adversaire</small>
+      <div id="room-code">…</div>
+      <button id="btn-copy">📋 Copier</button>
+    </div>
+    <div class="spinner"></div>
+    <button class="menu-btn btn-ghost" id="btn-cancel-wait">Annuler</button>
   </div>
 
   <!-- GAME -->
-  <div id="game">
+  <div id="screen-game" class="screen">
     <div id="mode-label"></div>
-
     <div id="scores">
-      <div class="score-x">X: <span id="score-x">0</span></div>
-      <div>Nuls: <span id="score-d">0</span></div>
-      <div class="score-o">O: <span id="score-o">0</span></div>
+      <div class="score-x">X : <span id="score-x">0</span></div>
+      <div>Nuls : <span id="score-d">0</span></div>
+      <div class="score-o">O : <span id="score-o">0</span></div>
     </div>
-
     <div id="status"></div>
-
     <div id="board">
       <div class="cell" data-i="0"></div>
       <div class="cell" data-i="1"></div>
@@ -196,134 +273,228 @@
       <div class="cell" data-i="7"></div>
       <div class="cell" data-i="8"></div>
     </div>
-
-    <div id="buttons">
-      <button id="back-menu">← Menu</button>
-      <button id="restart">Rejouer</button>
+    <div id="game-buttons">
+      <button class="menu-btn btn-ghost" id="btn-back-menu">← Menu</button>
+      <button class="menu-btn btn-red"   id="btn-restart">Rejouer</button>
     </div>
   </div>
 
+  <script src="https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js"></script>
   <script>
+    // ── Constants ──
     const WINS = [
       [0,1,2],[3,4,5],[6,7,8],
       [0,3,6],[1,4,7],[2,5,8],
       [0,4,8],[2,4,6]
     ];
 
-    let board, current, gameOver, vsAI;
+    // ── State ──
+    let board, current, gameOver;
+    let mode = 'local';       // 'local' | 'ai' | 'online'
+    let mySymbol = 'X';       // online only
     let scores = { X: 0, O: 0, D: 0 };
 
-    const cells      = document.querySelectorAll('.cell');
-    const statusEl   = document.getElementById('status');
-    const menuEl     = document.getElementById('menu');
-    const gameEl     = document.getElementById('game');
-    const modeLabel  = document.getElementById('mode-label');
+    let peer = null;
+    let conn = null;
 
-    // ── Menu ──
-    document.getElementById('btn-pvp').addEventListener('click', () => startGame(false));
-    document.getElementById('btn-ai').addEventListener('click',  () => startGame(true));
-    document.getElementById('back-menu').addEventListener('click', () => {
-      scores = { X: 0, O: 0, D: 0 };
-      gameEl.style.display = 'none';
-      menuEl.style.display = 'flex';
+    // ── DOM ──
+    const cells     = document.querySelectorAll('.cell');
+    const statusEl  = document.getElementById('status');
+    const modeLabel = document.getElementById('mode-label');
+
+    const screens = {
+      menu:       document.getElementById('screen-menu'),
+      onlineMenu: document.getElementById('screen-online-menu'),
+      waiting:    document.getElementById('screen-waiting'),
+      game:       document.getElementById('screen-game'),
+    };
+
+    function show(name) {
+      Object.values(screens).forEach(s => s.classList.remove('active'));
+      screens[name].classList.add('active');
+    }
+
+    // ── Menu navigation ──
+    document.getElementById('btn-pvp').addEventListener('click', () => startGame('local'));
+    document.getElementById('btn-ai').addEventListener('click',  () => startGame('ai'));
+    document.getElementById('btn-online').addEventListener('click', () => show('onlineMenu'));
+    document.getElementById('btn-back-main').addEventListener('click', () => { cleanupPeer(); show('menu'); });
+    document.getElementById('btn-back-menu').addEventListener('click', () => { cleanupPeer(); scores = { X:0, O:0, D:0 }; show('menu'); });
+    document.getElementById('btn-restart').addEventListener('click', () => {
+      if (mode === 'online' && conn) conn.send({ type: 'restart' });
+      init();
     });
-    document.getElementById('restart').addEventListener('click', init);
 
-    function startGame(ai) {
-      vsAI = ai;
+    // ── Online: Create ──
+    document.getElementById('btn-create').addEventListener('click', () => {
+      cleanupPeer();
+      peer = new Peer();
+      peer.on('open', id => {
+        document.getElementById('room-code').textContent = id;
+        show('waiting');
+      });
+      peer.on('connection', c => {
+        conn = c;
+        mySymbol = 'X';
+        setupConn();
+        startGame('online');
+      });
+      peer.on('error', e => alert('Erreur PeerJS : ' + e.message));
+    });
+
+    document.getElementById('btn-copy').addEventListener('click', () => {
+      navigator.clipboard.writeText(document.getElementById('room-code').textContent)
+        .then(() => { document.getElementById('btn-copy').textContent = '✅ Copié !'; })
+        .catch(() => {});
+    });
+
+    document.getElementById('btn-cancel-wait').addEventListener('click', () => { cleanupPeer(); show('onlineMenu'); });
+
+    // ── Online: Join ──
+    document.getElementById('btn-join-go').addEventListener('click', joinGame);
+    document.getElementById('join-code-input').addEventListener('keydown', e => { if (e.key === 'Enter') joinGame(); });
+
+    function joinGame() {
+      const code = document.getElementById('join-code-input').value.trim();
+      if (!code) return;
+      cleanupPeer();
+      peer = new Peer();
+      peer.on('open', () => {
+        conn = peer.connect(code);
+        conn.on('open', () => {
+          mySymbol = 'O';
+          setupConn();
+          startGame('online');
+        });
+        conn.on('error', e => alert('Connexion échouée : ' + e));
+      });
+      peer.on('error', e => alert('Erreur PeerJS : ' + e.message));
+    }
+
+    function setupConn() {
+      conn.on('data', data => {
+        if (data.type === 'move')    playMove(data.index, false);
+        if (data.type === 'restart') init();
+      });
+      conn.on('close', () => {
+        statusEl.textContent = '⚠️ Adversaire déconnecté.';
+        gameOver = true;
+      });
+    }
+
+    function cleanupPeer() {
+      if (conn)  { conn.close();  conn  = null; }
+      if (peer)  { peer.destroy(); peer = null; }
+      document.getElementById('btn-copy').textContent = '📋 Copier';
+      document.getElementById('join-code-input').value = '';
+    }
+
+    // ── Game start ──
+    function startGame(m) {
+      mode = m;
       scores = { X: 0, O: 0, D: 0 };
-      modeLabel.textContent = ai ? 'Solo vs IA' : '2 Joueurs';
-      menuEl.style.display = 'none';
-      gameEl.style.display = 'flex';
+      const labels = { local: '👥 2 Joueurs', ai: '🤖 Solo vs IA', online: '🌐 En ligne' };
+      modeLabel.textContent = labels[mode];
+      show('game');
       init();
     }
 
-    // ── Game logic ──
     function init() {
       board = Array(9).fill(null);
       current = 'X';
       gameOver = false;
       cells.forEach(c => { c.textContent = ''; c.className = 'cell'; });
-      updateScoreDisplay();
-      statusEl.textContent = "Tour de X";
+      updateScores();
+      setStatus();
     }
 
-    function checkWinner(b) {
-      for (const [a, i, c] of WINS) {
-        if (b[a] && b[a] === b[i] && b[a] === b[c])
-          return { winner: b[a], line: [a, i, c] };
+    function setStatus() {
+      if (mode === 'online') {
+        statusEl.textContent = current === mySymbol ? 'Ton tour' : 'Tour adversaire…';
+      } else if (mode === 'ai') {
+        statusEl.textContent = current === 'X' ? 'Ton tour' : "L'IA réfléchit…";
+      } else {
+        statusEl.textContent = `Tour de ${current}`;
       }
-      if (b.every(Boolean)) return { winner: null, line: [] };
-      return null;
     }
 
-    function playMove(i) {
+    // ── Cell clicks ──
+    cells.forEach(cell => {
+      cell.addEventListener('click', () => {
+        const i = +cell.dataset.i;
+        if (gameOver || board[i]) return;
+        if (mode === 'online' && current !== mySymbol) return;
+        if (mode === 'ai'     && current === 'O') return;
+        playMove(i, true);
+      });
+    });
+
+    // ── Play a move ──
+    function playMove(i, send) {
       board[i] = current;
       cells[i].textContent = current;
       cells[i].classList.add(current.toLowerCase(), 'taken', 'pop');
+
+      if (send && mode === 'online' && conn) conn.send({ type: 'move', index: i });
 
       const result = checkWinner(board);
       if (result) {
         gameOver = true;
         if (result.winner) {
           result.line.forEach(idx => cells[idx].classList.add('win'));
-          const label = vsAI
-            ? (result.winner === 'X' ? 'Tu gagnes !' : "L'IA gagne !")
-            : `${result.winner} gagne !`;
-          statusEl.textContent = label;
           scores[result.winner]++;
-          if (!vsAI || result.winner === 'X') launchConfetti();
+          updateScores();
+          if (mode === 'online') {
+            statusEl.textContent = result.winner === mySymbol ? '🎉 Tu gagnes !' : '😞 Tu perds…';
+            if (result.winner === mySymbol) launchConfetti();
+          } else if (mode === 'ai') {
+            statusEl.textContent = result.winner === 'X' ? '🎉 Tu gagnes !' : "😞 L'IA gagne !";
+            if (result.winner === 'X') launchConfetti();
+          } else {
+            statusEl.textContent = `🎉 ${result.winner} gagne !`;
+            launchConfetti();
+          }
         } else {
-          statusEl.textContent = "Match nul !";
           scores.D++;
+          updateScores();
+          statusEl.textContent = '🤝 Match nul !';
         }
-        updateScoreDisplay();
         return;
       }
 
       current = current === 'X' ? 'O' : 'X';
-      statusEl.textContent = vsAI
-        ? (current === 'X' ? 'Ton tour' : "L'IA réfléchit…")
-        : `Tour de ${current}`;
-
-      if (vsAI && current === 'O') {
-        setTimeout(aiMove, 420);
-      }
+      setStatus();
+      if (mode === 'ai' && current === 'O') setTimeout(aiMove, 420);
     }
 
-    cells.forEach(cell => {
-      cell.addEventListener('click', () => {
-        const i = +cell.dataset.i;
-        if (gameOver || board[i]) return;
-        if (vsAI && current === 'O') return; // bloque pendant tour IA
-        playMove(i);
-      });
-    });
+    function checkWinner(b) {
+      for (const [a, x, c] of WINS) {
+        if (b[a] && b[a] === b[x] && b[a] === b[c])
+          return { winner: b[a], line: [a, x, c] };
+      }
+      if (b.every(Boolean)) return { winner: null, line: [] };
+      return null;
+    }
 
-    // ── IA (Minimax) ──
+    // ── AI (Minimax) ──
     function aiMove() {
-      const best = minimax(board, 'O', 0);
-      playMove(best.index);
+      playMove(minimax(board, 'O', 0).index, false);
     }
 
     function minimax(b, player, depth) {
-      const result = checkWinner(b);
-      if (result) {
-        if (result.winner === 'O') return { score:  10 - depth };
-        if (result.winner === 'X') return { score: -10 + depth };
+      const r = checkWinner(b);
+      if (r) {
+        if (r.winner === 'O') return { score:  10 - depth };
+        if (r.winner === 'X') return { score: -10 + depth };
         return { score: 0 };
       }
-
       const moves = [];
       b.forEach((v, i) => {
         if (!v) {
-          const nb = [...b];
-          nb[i] = player;
-          const s = minimax(nb, player === 'O' ? 'X' : 'O', depth + 1).score;
-          moves.push({ index: i, score: s });
+          const nb = [...b]; nb[i] = player;
+          moves.push({ index: i, score: minimax(nb, player === 'O' ? 'X' : 'O', depth + 1).score });
         }
       });
-
       return moves.reduce((best, m) =>
         player === 'O' ? (m.score > best.score ? m : best)
                        : (m.score < best.score ? m : best)
@@ -333,21 +504,17 @@
     // ── Confetti ──
     const canvas = document.getElementById('confetti-canvas');
     const ctx    = canvas.getContext('2d');
-    let particles = [];
-    let animId = null;
+    let particles = [], animId = null;
 
     function launchConfetti() {
-      canvas.width  = window.innerWidth;
-      canvas.height = window.innerHeight;
-      particles = Array.from({ length: 120 }, () => ({
-        x:  Math.random() * canvas.width,
-        y:  Math.random() * -canvas.height * 0.3,
-        r:  Math.random() * 8 + 4,
-        d:  Math.random() * 3 + 1.5,
+      canvas.width = window.innerWidth; canvas.height = window.innerHeight;
+      particles = Array.from({ length: 130 }, () => ({
+        x: Math.random() * canvas.width,
+        y: Math.random() * -canvas.height * 0.3,
+        r: Math.random() * 8 + 4,
+        d: Math.random() * 3 + 1.5,
         color: ['#e94560','#a8dadc','#f4d03f','#a29bfe','#fd79a8','#55efc4'][Math.floor(Math.random()*6)],
-        tilt: Math.random() * 10 - 5,
-        tiltSpeed: Math.random() * 0.1 + 0.05,
-        angle: 0
+        angle: 0, tiltSpeed: Math.random() * 0.1 + 0.05
       }));
       if (animId) cancelAnimationFrame(animId);
       drawConfetti();
@@ -356,25 +523,19 @@
     function drawConfetti() {
       ctx.clearRect(0, 0, canvas.width, canvas.height);
       particles.forEach(p => {
-        p.y    += p.d;
-        p.angle += p.tiltSpeed;
-        p.tilt  = Math.sin(p.angle) * 12;
-        ctx.beginPath();
-        ctx.lineWidth = p.r;
-        ctx.strokeStyle = p.color;
-        ctx.moveTo(p.x + p.tilt, p.y);
-        ctx.lineTo(p.x + p.tilt + p.r * 0.8, p.y + p.r * 0.8);
+        p.y += p.d; p.angle += p.tiltSpeed;
+        const tilt = Math.sin(p.angle) * 12;
+        ctx.beginPath(); ctx.lineWidth = p.r; ctx.strokeStyle = p.color;
+        ctx.moveTo(p.x + tilt, p.y);
+        ctx.lineTo(p.x + tilt + p.r * 0.8, p.y + p.r * 0.8);
         ctx.stroke();
       });
       particles = particles.filter(p => p.y < canvas.height + 20);
-      if (particles.length) {
-        animId = requestAnimationFrame(drawConfetti);
-      } else {
-        ctx.clearRect(0, 0, canvas.width, canvas.height);
-      }
+      if (particles.length) animId = requestAnimationFrame(drawConfetti);
+      else ctx.clearRect(0, 0, canvas.width, canvas.height);
     }
 
-    function updateScoreDisplay() {
+    function updateScores() {
       document.getElementById('score-x').textContent = scores.X;
       document.getElementById('score-o').textContent = scores.O;
       document.getElementById('score-d').textContent = scores.D;
